@@ -119,3 +119,127 @@ The Greek opening at 32:1 appears incomplete.
 All 187 chapters are available for bilingual study. Automated checks
 cover source preservation and selected navigation and grouping cases.
 The proposed correspondences still require human textual review.
+
+## Joshua, Judges and Ruth
+
+The 49 chapters use explicit native label sequences where the source
+skips, inserts or reorders labels. They are proposals awaiting review.
+
+- Joshua 6:4–5 in Swete covers the trumpet and falling walls in Brenton
+  6:5. Swete 10:14–15 includes the closing phrase of Brenton 10:14.
+  Groups at 7:17–18 and 18:17–18 keep divided phrases together.
+- The altar account at Swete 9:3–8 carries Brenton labels 2a–2f.
+  In chapter 19 the account of Dan has Swete labels 48, 48a, 47, 47a
+  and Brenton labels 47, 47a, 48, 48a. In chapter 24 Swete 31, 29,
+  30, 30a follows the narrative order of Brenton 29, 30, 31, 31a.
+  Neither side is sorted numerically. Shared skips and extra labels in
+  chapters 8, 15, 20 and 21 remain as supplied.
+- Judges 5:31 and 14:3 include the unnumbered English paragraphs about
+  forty years of rest and Sampson's reply. The flight in 7:22–23 and
+  the warriors in 20:15–16 are shown as groups. The Greek editorial
+  material in 18:8 is retained.
+- Ruth has matching label sequences in all four chapters. Same-label
+  pairings remain provisional. These checks cover the project's digital
+  editions and do not establish equivalence across textual witnesses.
+
+## Samuel and Kings
+
+The paired selector shows both names. Brenton Kings I and II correspond
+to 1 and 2 Samuel. Kings III and IV correspond to 1 and 2 Kings.
+Search stays within the selected book and uses each source's native label.
+
+- 1 Samuel 17 has no Swete block for Brenton 12–31. These English rows
+  remain unpaired. The sling and stones in Swete 40–41 span Brenton 40.
+  Swete 13:1 and 18:1 are empty. Swete 18:9 has no proposed English row.
+- The introduction of Kish overlaps chapters 8 and 9. Swete 1 Samuel
+  20:43 corresponds to Brenton 21:1. Swete 2 Samuel 18:33 corresponds
+  to Brenton 19:1. The end of the warrior list in 2 Samuel 23 is grouped
+  because order and coverage differ. It is not a name-by-name match.
+- Swete 1 Kings 4:20–33 covers Brenton 5:1–14b. The lettered labels in
+  chapters 2 and 12 are retained, including case distinctions. Greek 3:1
+  is empty and 14:1 and 16:1 are numerals only. Swete 6:8 and Brenton
+  20:11–12 are unpaired. Temple construction groups keep split phrases
+  together, including Swete 6:18 with Brenton 6:17 and 6:19.
+- Swete 2 Kings 11:21 corresponds to Brenton 12:1. The succession details
+  at the end of chapter 14 differ. Brenton 25:10 is unpaired.
+
+All correspondences are proposals. Automated checks cover source text,
+labels, order, navigation and selected exceptions. They cannot establish
+that the paired texts agree or that a historical witness lacks a passage.
+
+## Chronicles, Ezra and Nehemiah
+
+Swete 1 Chronicles 6:1–15 overlaps Brenton 5:27–41. Swete 2 Chronicles
+2:1 and 14:1 correspond to Brenton 1:18 and 13:23. The Greek succession
+list at 1 Chronicles 1:47–51 repeats material and is grouped collectively.
+Source labels such as 93, 220 and 111 are retained.
+
+Bilingual Ezra uses chapters 1–10 of the combined Brenton Ezra and Nehemiah
+file. Bilingual Nehemiah uses the separate English Nehemiah file (1–13)
+with Swete Nehemiah (11–23). The two English sources differ. The complete
+combined file remains in English mode. The bilingual chapter menu names
+both schemes and search results identify the matching edition.
+
+Unpaired English rows include 1 Chronicles 6:58 and 16:23a, Ezra 2:39
+and 8:5, and Nehemiah 3:7, 7:26–27, 10:11 and 12:15–21. This describes
+the proposed mapping only. It does not establish historical omissions.
+Tests check native order, labels and text, including the anomalous Swete
+17:79 label. Textual correspondence still awaits human review.
+
+## Tobit, Judith and Greek Esther
+
+Tobit 5:22 (Brenton) and 6:1 (Swete) both describe the end of the
+weeping. The group is accessible in both chapters. Brenton's lettered
+labels in chapters 4 and 13 are retained. The marriage discussion in
+chapter 6 is a collective group because the sentences divide differently.
+
+Swete Judith 15:14 introduces the song at Brenton 16:1. The unnumbered
+English line after 16:2 accompanies Swete 16:1. Swete 16:7–8 is grouped
+with Brenton 16:8. The final Greek label in chapter 9 remains 19.
+
+The bilingual Esther selector uses Swete EST and eBible ESG. Chapter 1
+includes the searchable 17-entry Swete prologue. The prayers in chapter 4
+retain the Greek label 1a1 and Brenton's unnumbered line. Swete 4:1b–16b
+and Brenton 5:1–2b cover the royal audience. Both chapters show the
+grouped passage. Search indexes each text at its own native reference.
+Chapter 8 preserves both sets of divisions in the royal letter.
+
+These are proposed groups for reading. Source-order tests and selected
+passage comparisons do not constitute a complete textual collation.
+
+## 1 and 2 Maccabees
+
+In 1 Maccabees, Swete 1:25 and 4:7 each cover two Brenton verses.
+The famine and appointment of local rulers span Brenton 9:24–25 in
+Swete 9:24. Swete 9:25–26 follows Brenton 9:26–27 before the labels
+agree at 9:28. The unnumbered English line after 15:35 stays with
+the preceding verse in the proposed group.
+
+In 2 Maccabees, Swete 7:35 includes Brenton 7:35–36 and Swete 7:36
+corresponds to Brenton 7:37. Swete 11:29 includes the safe conduct in
+Brenton 11:30. Chapters 4 and 13 have collective groups at 4:27–28
+and 13:10–11. The groups are proposals awaiting textual review.
+The Greek dataset has no 3 or 4 Maccabees. Both remain available
+independently in the English reader.
+
+## Job and Psalms
+
+The reader uses the native Septuagint psalm numbers. The paired selector
+covers Psalms 1–150. Brenton Psalm 151 remains available in English mode.
+
+Two unnumbered Greek lines at the start of Job 16 complete the thought
+in Brenton 15:35. Swete Job 39:31–35 corresponds to Brenton 40:1–5.
+Both chapter crossings appear on either side of the break. Job 17:2–3
+and 36:16–17 are collective groups because the sentences divide differently.
+
+Detached Greek superscriptions appear with the English titles. The reader
+retains unnumbered lines and does not renumber the ensuing verses.
+Psalms 92 and 95 have two Greek heading fragments each. Psalm 89:11–12
+is a collective group. In Psalm 88, Greek label 84 appears in position 48.
+Psalm 115 pairs Swete 5 with Brenton 6 and leaves Brenton 4a unpaired.
+Psalm 118 keeps Greek labels 31 and 33 at the later positions alongside
+English 131 and 133. English 28–35 and 51 have no proposed counterpart.
+Other unpaired English entries are 43:8, 54:6, 63:3, 117:4 and 135:23.
+
+The tests compare source text and order. The proposed correspondence groups
+remain subject to human review, including verses with matching labels.

@@ -10,3 +10,4 @@ build/sources/ovcb/** -text -whitespace
 build/sources/kszi/** -text -whitespace
 build/sources/bohairica/** -text -whitespace
 fonts/NotoSansCoptic-OFL.txt -text
+data/brenton.js text eol=lf

@@ -298,12 +298,380 @@ function initializeBrenton() {
       32:'The Greek opening appears incomplete.'
     })[n] || '';
   }
+  // Expected native sequences. Ranges count numeric labels only.
+  const historyLabels = {
+    JOB:{
+      2:['1-9 9a 9b 9c 9d 10-13','1-9 9a 9b 9c 9d 9e 10 _ 11-13'],
+      7:['1-14 16-21','1-21'],10:['1-21','1-22'],14:['1-6 8-22','1-22'],
+      16:['_ _ 1-23','1-22'],19:['1-4 4a 5-29'],23:['1-17','1-13 15 15a 16-17'],
+      32:['1-22','1-6 _ 7-22'],33:['1-31 33','1-33'],35:['1-2 4-16'],
+      36:['1-28 28a 28b 29-33'],39:['1-35','1-30'],40:['1-27','1-32'],
+      41:['1-25','1-26'],42:['1-17 17a 17b 17c 17d 17e']
+    },
+    '1MA':{
+      1:['1-25 27-64','1-64'],4:['1-7 9-61','1-61'],
+      9:['1-26 28-73','1-73'],15:['1-41','1-35 _ 36-41']
+    },
+    '2MA':{7:['1-36 38-42','1-42'],11:['1-29 31-38','1-38']},
+    TOB:{
+      1:['1-7 9-22','1-22'],4:['1-21','1-7 7a 7b 7c 7d 7e 7f 7g 7h 7i 7k 7l 19-21'],
+      6:['1-18','1-17'],7:['1-17','1-18'],10:['1-12','1-13'],
+      13:['1-18','1 _ 2-7 7a 7b 7c 11-18'],14:['1-15','1-12 _ 13-15']
+    },
+    JDT:{3:['1 3-10','1-10'],9:['1-13 19','1-14'],15:['1-14','1-13'],16:['1-25','1-2 _ 3-25']},
+    '1CH':{
+      1:['1-10 17 24-47 49-54','1-10 17 24-54'],5:['1-26','1-41'],
+      6:['1-72 74-81','1-66'],12:['1-7 9-40','1-41'],
+      16:['1-23 25-38 93 40-43','1-23 23a 25-36 _ 37-43'],
+      20:['1-2 4-8','1-8'],24:['1-23 25-31','1-31'],27:['1-6 8-34','1-34'],
+      28:['1-2 4-21','1-21'],29:['1-30','1-10 _ 11-30']
+    },
+    '2CH':{
+      1:['1-17','1-18'],2:['1-18','1-17'],3:['1-11 13-17'],
+      4:['1-19 220 21-22','1-22'],6:['1-42','1-14 _ 15-42'],
+      11:['1-2 4-15 17-23','1-23'],13:['1-22','1-2 _ 3-23'],14:['1-15','1-14'],
+      17:['1-10 111 12-19','1-19'],22:['1-12','1-6 _ 7-9 _ 10-12'],
+      24:['1-26','1-27'],27:['1-4 6-9','1-7 9'],31:['1-2 4-21','1-21'],
+      33:['1-6 8-25','1-25'],35:['1-19 19a 19b 19c 19d 20-27'],
+      36:['1-2 2a 2b 2c 3-4 4a 5 5a 5b 5c 5d 6-23']
+    },
+    EZR:{
+      2:['1-15 17-21 23-38 40-70','1-70'],5:['1-4 6-17','1-7 _ 8-17'],
+      6:['1-19 21-22','1-22'],7:['1-28','1-21 _ 22-28'],
+      8:['1-4 6-36','1-36'],10:['1-43','1-44']
+    },
+    NEH:{
+      3:['1-6 8-32','1-32'],4:['1-10 12-23','1-5 7-23'],
+      7:['1-25 28-67 79 70-73','1-67 69-73'],8:['1-2 4-18','1-18'],
+      10:['1-10 12-39','1-39'],11:['1-15 17-19 22-27 30-31 36'],
+      12:['1-3 7-8 10-14 22-37 39 42-47','1-3 7-37 39 42-47']
+    },
+    '1SA':{
+      2:['1-36','1-10 _ 11-36'],4:['1-21','1-22'],8:['1-21','1-22'],
+      13:['1-21','2-23'],14:['1-51','1-52'],
+      17:['1-11 32-49 51-54','1-40 42-49 51-54'],
+      18:['1 6-9 12-16 20-28','6-8 12-16 20-29'],
+      20:['1-43','1-42'],21:['1-15','1-16'],23:['1-28','1-11 13-28'],
+      25:['1-43','1-39 _ 40-44'],30:['1-31','1-28 28a 29-31']
+    },
+    '2SA':{
+      5:['1-25','1-16 16a 17-25'],14:['1-33','1-5 _ 6-33'],
+      18:['1-33','1-32'],19:['1-42','1-44'],22:['1-51','1-2 _ 3-51'],
+      23:['1-29 31-39 30a 31a','1 _ 2-23 _ 24-29 32-37 37a 37b 37c 38-39'],
+      24:['1-25','1-4 _ 5-25']
+    },
+    '1KI':{
+      2:['1-35 35a 35b 35c 35d 35e 35f 35g 35h 35I 35k 35i 35m 35n 35o 36-46 46a 46b 46c 46d 46e 46f 46g 46n 46i 46j 46l',
+         '1-35 35a 35b 35c 35d 35e 35f 35g 35h 35i 35k 35l 35m 35n 35o 36-46 46a 46b 46c 46d 46e 46f 46g 46h 46i 46k 46l'],
+      3:['1-28','2-28'],4:['1-33','1-19'],5:['1-17','1-4 9-14 14a 14b 15-30 32'],
+      6:['1-34','1 1a 1b 1c 1d 2-10 15-17 19-31 34-36 36a'],
+      8:['1-11 14-53 53a 54-66'],9:['1-14 26-28','1-9 9a 10-14 26-28'],
+      10:['1-33','1-22 22a 22b 22c 23-26 26a 27-29'],
+      11:['1-43','1-2 4-22 25-38 40-43'],
+      12:['1 3-24 24a 24b 24c 24d 24e 24f 24g 24h 24i 24j 24k 24l 24m 24n 24o 24p 24q 24r 24s 24t 24u 24x 24y 24z 25-33',
+          '1 3-16 18-24 24a 24b 24c 24d 24e 24f _ 24g 24h 24i 24k 24l 24m 24n 24o 24p 24q 24r 24s 24t 24u 24x 24y 24z 25-33'],
+      13:['1-26 28-34'],14:['1 21-31','21-31'],15:['1-5 7-31 33-34'],
+      16:['1-28 28a 28b 28c 28d 28e 28f 28g 28h 29-34'],
+      20:['1-10 13-29','1-29'],22:['1-46 51-54','1-5 _ 6-46 51-54']
+    },
+    '2KI':{
+      1:['1-18 18a 18b 18c 18d'],9:['1-37','1-15 _ 16-37'],
+      11:['1-21','1-20'],12:['1-21','1-22'],14:['1-28','1-29'],
+      19:['1-37','1-32 _ 33-37'],25:['1-9 11-30','1-30']
+    },
+    JOS:{
+      6:['1-27','1-3 5-27'],
+      8:['1-12 14-25 27-29'],
+      9:['1-33','1-2 2a 2b 2c 2d 2e 2f 3-27'],
+      10:['1-42','1-14 16-42'],
+      15:['1-59 59a 60-63'],
+      19:['1-46 48 48a 47 47a 49-51','1-47 47a 48 48a 49-51'],
+      20:['1-3 7-9'],
+      21:['1-42 42a 42b 42c 42d 43-45'],
+      24:['1-28 31 29 30 30a 32 33 33a 33b','1-31 31a 32 33 33a 33b']
+    },
+    JDG:{5:['1-31','1-31 _'],14:['1-20','1-3 _ 4-20']}
+  };
+  function nativeLabels(spec) {
+    return spec.split(' ').flatMap(token => {
+      if (!token.includes('-')) return [token==='_' ? '' : token];
+      const [first,last]=token.split('-').map(Number);
+      return Array.from({length:last-first+1},(_,i)=>String(first+i));
+    });
+  }
+  function historicalPilot(id,sizes,blocks,notes) {
+    const book=english.find(b=>b.id===id);
+    const swete=greek.find(b=>b.id===id);
+    function sourceRows(n,j) {
+      const [gSpec,eSpec=gSpec]=historyLabels[id]?.[n] || ['1-'+sizes[n-1]];
+      const nativeChapter=id==='NEH' && !j ? n+10 : n;
+      const c=(j ? book : swete).chapters[n-1];
+      const a=rows(c);
+      const labels=nativeLabels(j ? eSpec : gSpec);
+      const empty=!j && ((id==='1SA' && [13,18].includes(n)) || (id==='1KI' && n===3));
+      if(c.n!==String(nativeChapter) || a.length!==labels.length ||
+         a.some(([v,t],i)=>v!==labels[i] || (empty && i===0 ? t!=='' : !t)))
+        throw Error('Unexpected '+id+' '+n+' source structure');
+      return a.map(([v,t])=>[nativeChapter+':'+(v || 'unnumbered'),t]);
+    }
+    function groups(n) {
+      const g=sourceRows(n,0), e=sourceRows(n,1);
+      // Chapter boundaries are visible from either source. Keep all labels native.
+      if (id==='JOB') {
+        if (n===15) g.push(...sourceRows(16,0).slice(0,2));
+        if (n===16) e.unshift(sourceRows(15,1).at(-1));
+        if (n===39) e.push(...sourceRows(40,1).slice(0,5));
+        if (n===40) g.unshift(...sourceRows(39,0).slice(-5));
+      }
+      if (id==='1SA' && n===8) {
+        g.push(sourceRows(9,0)[0]);
+        e.push(sourceRows(9,1)[0]);
+      }
+      if (id==='1SA' && n===9) {
+        g.unshift(sourceRows(8,0).at(-1));
+        e.unshift(...sourceRows(8,1).slice(-2));
+      }
+      if (id==='TOB' && n===5) g.push(sourceRows(6,0)[0]);
+      if (id==='TOB' && n===6) e.unshift(sourceRows(5,1).at(-1));
+      const crossing={'JDT':15,'1SA':20,'2SA':18,'2KI':11}[id];
+      if (n===crossing) e.push(sourceRows(n+1,1)[0]);
+      if (n===crossing+1) g.unshift(sourceRows(n-1,0).at(-1));
+      if (id==='1KI' && n===4) e.push(...sourceRows(5,1).slice(0,12));
+      if (id==='1KI' && n===5) g.unshift(...sourceRows(4,0).slice(19));
+      const nextGreek={'1CH':[5],'2CH':[1,13]}[id] || [];
+      const overlap=id==='1CH' ? 15 : 1;
+      if (nextGreek.includes(n)) g.push(...sourceRows(n+1,0).slice(0,overlap));
+      if (nextGreek.includes(n-1)) e.unshift(...sourceRows(n-1,1).slice(-overlap));
+      // Leave unmatched Brenton rows visible without shifting later pairs.
+      const gap={
+        '1SA-4':[21,1], '1SA-17':[11,20], '1KI-20':[10,2], '2KI-25':[9,1],
+        '1CH-6':[72,1], '1CH-16':[23,1], 'EZR-2':[38,1], 'EZR-8':[4,1],
+        'NEH-3':[6,1], 'NEH-7':[25,2], 'NEH-10':[10,1], 'NEH-12':[11,7]
+      }[id+'-'+n];
+      const missing=gap ? e.splice(...gap) : [];
+      const list=groupedRows(g,e,blocks[n]);
+      if (gap) {
+        const following=e[gap[0]];
+        const position=following ? list.findIndex(([,side])=>side[0]===following) : list.length;
+        if (position<0) throw Error('Unpaired passage overlaps a group');
+        list.splice(position,0,...missing.map(row=>[[],[row]]));
+      }
+      return list;
+    }
+    const label=id==='EZR' ? 'Ezra' : ['1CH','2CH','1SA','2SA','1KI','2KI','1MA','2MA'].includes(id) ? swete.label+' / '+book.label : book.label;
+    return {book:{...book,label},sizes,groups,notice:n=>
+      (id==='NEH' ? 'Swete '+(n+10)+' · Brenton '+n+' (separate Nehemiah edition). ' : '') + (notes[n] || '')};
+  }
+  function estherPilot() {
+    const swete=greek.find(b=>b.id==='EST');
+    const book=english.find(b=>b.id==='ESG');
+    const sizes=[39,23,22,41,22,14,10,38,30,14];
+    const series=(n,suffix)=>Array.from({length:n},(_,i)=>(i+1)+suffix).join(' ');
+    const specs={
+      0:['1-17'],
+      1:['1-22','1 1b 1c 1d 1e 1f 1g 1h 1i 1k 1l 1m 1n 1o 1p 1q 1r 1s 2-22'],
+      3:['1-13 '+series(7,'a')+' 14-15','1-13 13a 13b 13c 13d 13e 13f 13g 14-15'],
+      4:['1-5 7-17 '+series(30,'a').replace('11a','1a1')+' '+series(16,'b'),
+        '1-5 7-17 17a 17b 17c 17d 17e 17f 17g 17h 17i 17k _ 17l 17m 17n 17o 17p 17q 17r 17s 17t 17u 17w 17x 17y 17z'],
+      5:['3-14','1 1a 1b 1c 1d 1e 1f 2 2a 2b 3-14'],
+      6:['1-13','1-14'],
+      8:['1-12 '+series(24,'a')+' 13-17',
+        '1-12 12a 12b 12c 12d 12e 12f 12g 12h 12i 12k 12l 12m 12n 12o 12p 12q 12r 12s 12t 12u 12x 13-17'],
+      9:['1-4 6-31','1-4 6-29 31-32'],
+      10:['1a 2a 3a 1-11','1-3 3a 3b 3c 3d 3e 3f 3g 3h 3i 3k 3l']
+    };
+    function source(n,j) {
+      const c=j ? book.chapters[n-1] : swete.chapters[n];
+      const a=rows(c);
+      const labels=nativeLabels(specs[n]?.[j] || '1-'+sizes[n-1]);
+      if(c.n!==(n ? String(n) : 'prologue') || a.length!==labels.length ||
+         a.some(([v,t],i)=>v!==labels[i] || !t)) throw Error('Unexpected Esther source');
+      return a.map(([v,t])=>[c.n+':'+(v || 'unnumbered'),t]);
+    }
+    function audience() {
+      return groupedRows(source(4,0).slice(46),source(5,1).slice(0,10),
+        {2:[3,1],9:[3,1],13:[2,1],15:[2,1]});
+    }
+    function groups(n) {
+      const g=source(n,0),e=source(n,1);
+      if(n===1) g.unshift(...source(0,0));
+      if(n===4) return [...groupedRows(g.slice(0,46),e,
+        {19:[2,1],21:[2,1],28:[2,1],30:[2,2],33:[2,1],35:[2,1]}),...audience()];
+      if(n===5) return [...audience(),...groupedRows(g,e.slice(10))];
+      const blocks={6:{13:[1,2]},8:{13:[1,2],14:[2,1],29:[2,1],31:[2,1],34:[2,1]}};
+      return groupedRows(g,e,blocks[n]);
+    }
+    return {book:{...book,label:'Esther'},sizes,groups,notice:n=>({
+      1:'The Swete prologue appears alongside the beginning of Brenton chapter 1.',
+      4:'The audience with the king continues into Brenton chapter 5.',
+      5:'The opening passage begins in Swete chapter 4.',
+      8:'The royal letter has different divisions in the two editions.'
+    })[n] || ''};
+  }
+  function psalmPilot() {
+    const book=english.find(b=>b.id==='PSA');
+    const swete=greek.find(b=>b.id==='PSA');
+    const sizes=[6,12,9,9,13,11,18,10,39,7,9,6,7,5,11,15,51,15,10,14,32,6,10,22,12,
+      14,9,11,13,25,11,22,23,28,13,40,23,14,18,14,12,5,27,18,12,10,15,21,23,21,
+      11,7,9,24,14,12,12,18,14,9,13,12,11,14,20,8,36,37,6,24,20,28,23,11,13,
+      21,72,13,20,17,8,19,13,14,17,7,19,53,17,16,16,5,23,11,13,12,9,9,5,8,
+      29,22,35,45,48,43,14,31,7,10,10,9,26,9,10,2,29,176,7,8,9,4,8,5,6,
+      5,6,8,8,3,18,3,3,21,26,9,8,24,14,10,8,12,15,22,10,11,9,14,9,6];
+    const headings=new Set([14,15,16,22,23,24,25,26,27,28,31,32,34,36,42,49,71,72,73,77,78,81,85,86,89,90,92,93,94,95,96,97,98,99,100,102,103,104,105,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,126,127,128,129,130,131,132,133,134,135,136,137,138,140,142,143,144,145,146,147,148,149,150]);
+    // Keys are reading positions only. Display labels always come from the dataset.
+    const absent={43:[8],54:[6],63:[3],115:[5],117:[4],118:[28,29,30,31,32,33,34,35,51],135:[23]};
+    const combined={24:13,47:6,91:15,118:18,119:3};
+    function groups(n) {
+      const gc=swete.chapters[n-1], ec=book.chapters[n-1];
+      if(gc.n!==String(n) || ec.n!==String(n)) throw Error('Unexpected Psalm');
+      const g=rows(gc).slice(), e=rows(ec).slice();
+      const list=[];
+      function take(labelsG,labelsE) {
+        const side=(src,labels)=>{
+          const count=labels.length;
+          const part=src.splice(0,count);
+          if(part.length!==count || part.some(([v,t],i)=>v!==labels[i] || !t))
+            throw Error('Unexpected Psalm labels');
+          return part.map(([v,t])=>[n+':'+(v || 'unnumbered'),t]);
+        };
+        list.push([side(g,labelsG),side(e,labelsE)]);
+      }
+      const title=headings.has(n);
+      if(title) {
+        const count=[92,95].includes(n) ? 2 : 1;
+        take(Array(count).fill(''),['1']);
+      }
+      for(let v=1;v<=sizes[n-1];v++) {
+        const label=x=>n===115 && x===5 ? '4a' : n===144 && x===14 ? '13a' : String(n===144 && x>14 ? x-1 : x);
+        if(n===89 && v===11) {
+          take(['11','12'],['11','12']);
+          v++;
+          continue;
+        }
+        const en=[title && v===1 ? '' : label(v)];
+        if((v===1 && [10,13,65,70,106,125].includes(n)) || (n===54 && v===20) || (n===145 && v===8)) en.push('');
+        if(absent[n]?.includes(v)) {
+          take([],en);
+          continue;
+        }
+        let greekLabel=label(v);
+        if(n===88 && v===48) greekLabel='84';
+        if(n===118 && [131,133].includes(v)) greekLabel=String(v-100);
+        if(n===115 && v===6) greekLabel='5';
+        if(n===144 && v===14) greekLabel='14';
+        if(combined[n]===v || (n===144 && v===14)) en.push(label(++v));
+        take([greekLabel],en);
+      }
+      if(g.length || e.length) throw Error('Unused Psalm text');
+      return list;
+    }
+    return {book,sizes,groups,notice:n=>({
+      73:'The Greek digital text appears incomplete at verses 14–15.',
+      88:'Swete labels the entry at position 48 as 84.',
+      115:'Brenton 4a is unpaired. Swete 5 corresponds to Brenton 6.',
+      118:'Brenton 28–35 and 51 are unpaired. Swete labels 31 and 33 later in the psalm are retained.',
+      150:'Psalm 151 is available in English only.'
+    })[n] || (absent[n] ? 'Some English entries have no proposed Greek counterpart.' : 'Native Septuagint numbering.')};
+  }
   const pilots = [
     {book:genesis(english),sizes:lengths,groups},
     {book:exodus(english),sizes:exSizes,groups:exGroups,notice:exNotice},
     {book:leviticus(english),sizes:levSizes,groups:levGroups,notice:levNotice},
     {book:numbers(english),sizes:numSizes,groups:numGroups,notice:numNotice},
-    {book:deuteronomy(english),sizes:deuSizes,groups:deuGroups,notice:deuNotice}
+    {book:deuteronomy(english),sizes:deuSizes,groups:deuGroups,notice:deuNotice},
+    historicalPilot('JOS',[18,24,17,24,15,27,26,27,33,42,23,24,32,15,64,10,18,28,53,6,49,34,16,36],
+      {6:{4:[2,1]},7:{17:[2,2]},10:{14:[2,1]},18:{17:[2,2]}},
+      {6:'Swete 6:4–5 covers Brenton 6:5. The Greek opening appears incomplete.',
+       7:'The Greek wording at 7:17–18 appears incomplete.',
+       9:'Swete 9:3–8 corresponds to Brenton 9:2a–2f.',
+       10:'Swete 10:14–15 corresponds to Brenton 10:14.',
+       19:'The labels around 47 and 48 differ. Both editions retain their own order.',
+       24:'The closing account has different labels in the two editions.'}),
+    historicalPilot('JDG',[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25],
+      {5:{31:[1,2]},7:{22:[2,2]},14:{3:[1,2]},20:{15:[2,2]}},
+      {5:'Brenton ends with an unnumbered paragraph about forty years of rest.',
+       14:'The unnumbered reply of Sampson follows Brenton 14:3.',
+       18:'The Greek source includes editorial material at 18:8.'}),
+    historicalPilot('RUT',[22,23,18,22],{},{}),
+    historicalPilot('1SA',[28,37,21,22,12,21,17,22,27,27,15,25,22,52,35,23,52,18,24,42,16,23,27,23,45,25,12,25,11,32,13],
+      {2:{10:[1,2]},8:{21:[2,3]},9:{1:[2,3]},13:{1:[1,0],21:[1,3]},
+       14:{51:[1,2]},15:{12:[2,2]},17:{20:[2,1]},20:{21:[2,2]},18:{1:[1,0],5:[1,0],19:[1,2]},
+       23:{11:[2,1]},25:{39:[1,2],43:[1,2]},30:{28:[1,2]}},
+      {4:'Brenton 4:22 has no clear Greek counterpart.',8:'The introduction of Kish continues across chapters 8 and 9.',
+       9:'The first group begins in chapter 8.',13:'Swete 13:1 is empty. The closing material is combined.',
+       17:'Brenton 17:12–31 has no matching block in this Greek source. Swete 40–41 covers Brenton 40.',
+       18:'Swete 18:1 is empty. Swete 18:9 is unpaired.',
+       20:'Swete 20:43 corresponds to Brenton 21:1.',21:'Brenton 21:1 corresponds to Swete 20:43.'}),
+    historicalPilot('2SA',[27,32,39,12,26,23,29,18,13,19,27,31,39,34,37,23,29,32,44,26,22,52,42,26],
+      {5:{16:[1,2]},14:{5:[1,2]},19:{43:[1,2]},22:{2:[1,2]},
+       23:{1:[1,2],23:[1,2],29:[3,2],37:[4,5]},24:{4:[1,2]}},
+      {18:'David’s mourning continues in Brenton 19:1.',19:'Brenton 19:1 corresponds to Swete 18:33.',
+       23:'The closing names are grouped because their order and coverage differ.'}),
+    historicalPilot('1KI',[53,71,27,19,29,34,50,65,18,33,39,55,33,11,32,42,24,46,21,29,43,51],
+      {3:{1:[1,0]},4:{20:[2,1],32:[2,1]},5:{1:[2,1],13:[2,1]},
+       6:{8:[1,0],14:[2,2],18:[1,2],30:[2,1],34:[1,2]},9:{9:[1,2]},
+       11:{3:[2,1],22:[3,1],38:[2,1]},12:{15:[2,1],29:[1,2],31:[2,1]},
+       14:{1:[1,0]},22:{4:[1,2]}},
+      {2:'Lettered labels differ between editions.',3:'Swete 3:1 is empty.',
+       4:'Swete 4:20–33 continues into Brenton 5:1–14b.',5:'Opening groups begin in Swete chapter 4.',
+       6:'Swete 6:8 is unpaired. Construction details use different divisions.',
+       14:'Swete 14:1 contains only XIV. Brenton begins at 21.',
+       16:'The retained Greek entry at 16:1 contains only XVI.',
+       20:'Brenton 20:11–12 has no clear Greek counterpart.'}),
+    historicalPilot('2KI',[22,25,27,44,27,33,20,29,38,36,20,22,25,29,38,20,41,37,38,21,26,20,37,20,30],
+      {9:{15:[1,2]},14:{28:[1,2]},19:{32:[1,2]}},
+      {11:'Swete 11:21 corresponds to Brenton 12:1.',12:'Brenton 12:1 corresponds to Swete 11:21.',
+       14:'The succession accounts differ in the closing group.',25:'Brenton 25:10 is unpaired.'}),
+    historicalPilot('1CH',[42,55,24,43,41,66,40,40,44,14,47,41,14,17,29,44,27,17,19,8,30,19,32,31,31,32,34,21,31],
+      {1:{35:[4,5]},2:{1:[2,2]},12:{4:[1,2],7:[1,2]},16:{35:[1,2]},20:{2:[1,2]},24:{23:[1,2]},
+       27:{6:[1,2]},28:{2:[1,2]},29:{10:[1,2]}},
+      {1:'The Greek succession list repeats names. Verses 47–51 are grouped.',5:'Brenton 5:27–41 begins Swete 6.',
+       6:'Swete 6:1–15 corresponds to Brenton 5:27–41. Brenton 6:58 is unpaired.',
+       16:'Brenton 23a is unpaired. The Greek label 93 is retained as supplied.'}),
+    historicalPilot('2CH',[18,17,16,22,14,43,22,18,31,19,23,16,24,14,19,14,19,34,11,37,20,14,21,27,28,23,8,27,36,27,21,33,25,33,31,31],
+      {6:{14:[1,2]},11:{2:[1,2],14:[1,2]},13:{2:[1,2]},22:{6:[1,2],9:[1,2]},
+       24:{26:[1,2]},31:{2:[1,2]},33:{6:[1,2]}},
+      {1:'Brenton 1:18 begins Swete 2.',2:'Swete 2:1 corresponds to Brenton 1:18.',
+       4:'Greek label 220 is retained as supplied.',13:'Brenton 13:23 begins Swete 14.',
+       14:'Swete 14:1 corresponds to Brenton 13:23.',17:'Greek label 111 is retained as supplied.'}),
+    historicalPilot('EZR',[11,70,13,24,18,22,29,36,15,44],
+      {2:{13:[1,2],20:[1,2]},5:{4:[1,2],6:[1,2]},6:{19:[1,2]},
+       7:{21:[1,2]},10:{43:[1,2]}},
+      {2:'Brenton 2:39 is unpaired.',8:'Brenton 8:5 is unpaired.'}),
+    historicalPilot('NEH',[11,20,32,22,19,19,72,18,38,39,27,41,31],
+      {4:{4:[2,1],10:[1,2]},8:{2:[1,2]},12:{5:[1,2]}},
+      {3:'Brenton 3:7 is unpaired.',7:'Brenton 7:26–27 is unpaired. Swete label 79 is retained.',
+       10:'Brenton 10:11 is unpaired.',12:'Brenton 12:15–21 is unpaired.'}),
+    historicalPilot('TOB',[22,14,17,21,22,17,18,21,6,13,19,22,19,16],
+      {1:{7:[1,2]},5:{8:[2,1]},6:{11:[3,3]},7:{8:[2,1],10:[1,2],11:[1,2]},
+       10:{7:[1,2]},13:{1:[1,2]},14:{12:[1,2]}},
+      {4:'Brenton uses lettered labels after 7.',5:'Brenton 5:22 corresponds to Swete 6:1.',
+       6:'Swete 6:1 corresponds to Brenton 5:22.'}),
+    historicalPilot('JDT',[16,28,10,15,24,21,32,36,14,23,23,20,20,19,13,26],
+      {3:{1:[1,2]},16:{2:[1,2],8:[2,1]}},
+      {9:'The final Greek label is 19 as supplied.',15:'Swete 15:14 begins the song at Brenton 16:1.',
+       16:'The song begins in Swete chapter 15. Brenton has an unnumbered line after 16:2.'}),
+    estherPilot(),
+    historicalPilot('1MA',[64,70,60,61,68,63,50,32,73,89,74,53,53,49,42,24],
+      {1:{25:[1,2]},4:{7:[1,2]},9:{24:[1,2]},15:{35:[1,2]}},
+      {1:'Swete 1:25 covers Brenton 1:25–26.',
+       4:'Swete 4:7 covers Brenton 4:7–8.',
+       9:'Swete 9:24 covers Brenton 9:24–25. The labels agree again at 9:28.',
+       15:'The unnumbered English reply follows Brenton 15:35.'}),
+    historicalPilot('2MA',[36,32,40,50,27,31,42,36,29,38,38,45,26,46,39],
+      {4:{27:[2,2]},7:{35:[1,2]},11:{29:[1,2]},13:{10:[2,2]}},
+      {4:'The demand for payment spans verses 27–28 in different divisions.',
+       7:'Swete 7:35 covers Brenton 7:35–36. Swete 7:36 corresponds to Brenton 7:37.',
+       11:'Swete 11:29 includes the safe conduct in Brenton 11:30.',
+       13:'The appeal for help has different divisions in verses 10–11.'}),
+    historicalPilot('JOB',[22,19,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,30,29,34,30,17,25,6,14,23,28,25,31,40,23,33,37,15,35,24,41,30,32,26,22],
+      {2:{13:[1,2],14:[1,2]},7:{14:[1,2]},10:{21:[1,2]},14:{6:[1,2]},
+       15:{35:[3,1]},16:{1:[2,1],6:[2,1]},17:{2:[2,2]},36:{16:[2,2]},32:{6:[1,2]},33:{31:[1,2]},41:{1:[2,3]}},
+      {15:'Two unnumbered Swete lines from chapter 16 complete the final group.',
+       16:'The opening Greek lines continue Brenton 15:35.',
+       39:'Swete 39:31–35 corresponds to Brenton 40:1–5.',
+       40:'The opening five English verses begin in Swete 39.'}),
+    psalmPilot()
   ];
   const pilot = () => pilots[book.selectedIndex];
   const chapterSizes = () => pilot().sizes;
@@ -341,7 +709,7 @@ function initializeBrenton() {
       verse.add(new Option(title,i));
       sides.forEach((side,j) => {
         const column = document.createElement('div');
-        if (!side.length) column.textContent = 'Swete · No proposed counterpart';
+        if (!side.length) column.textContent = (j ? 'Brenton' : 'Swete') + ' · No proposed counterpart';
         side.forEach(([v,t]) => column.append(cell(j ? 'en' : 'grc',v,t)));
         row.append(column);
       });
@@ -373,7 +741,8 @@ function initializeBrenton() {
       hits.replaceChildren();
       $('input').placeholder = 'Greek or English · ' + pairedName();
     }
-    options(chapter, paired() ? chapterSizes().map((_,i) => String(i+1)) : current().chapters.map(c => c.n));
+    options(chapter, paired() ? chapterSizes().map((_,i) =>
+      pilot().book.id==='NEH' ? 'Brenton '+(i+1)+' / Swete '+(i+11) : String(i+1)) : current().chapters.map(c => c.n));
     render();
   }
   function reset() {
@@ -404,10 +773,12 @@ function initializeBrenton() {
       try {
         chapterSizes().forEach((_,ci) => {
           pairedGroups(ci+1).forEach((sides,i) => {
-            const match = sides.flat().find(([v,t]) => v.startsWith((ci+1)+':') && fold(t).includes(q));
+            const match = sides.flat().find(([v,t]) =>
+              (pilot().book.id==='NEH' || (ci===0 && v.startsWith('prologue:')) || v.startsWith((ci+1)+':')) && fold(t).includes(q));
             if (!match || ++count > 50) return;
             const button = document.createElement('button');
-            button.textContent = pairedName() + ' ' + match[0] + ' — ' + match[1].slice(0,100);
+            const sourceName = pilot().book.id==='NEH' ? (sides[0].includes(match) ? 'Swete ' : 'Brenton ') : '';
+            button.textContent = pairedName() + ' ' + sourceName + match[0] + ' — ' + match[1].slice(0,100);
             button.onclick = () => {
               chapter.selectedIndex = ci;
               render();
