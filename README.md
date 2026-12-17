@@ -38,6 +38,14 @@ from another edition.
 
 Detailed instructions and limitations are in the [documentation index](docs/INDEX.md).
 
+## Septuagint preview
+
+Open [Brenton and Swete](septuagint.html) directly or choose View → Septuagint · Brenton & Swete.
+All five books of the Pentateuch show proposed Greek and English pairs awaiting human review.
+Choose either edition separately for native book, chapter and verse navigation
+and text search (first 50 matches). The preview is separate from Canon.
+See [Brenton import and checks](docs/BRENTON_NATIVE.md).
+
 ## Edition inventory
 
 There are **21 registered editions**. The two Delitzsch editions share a control

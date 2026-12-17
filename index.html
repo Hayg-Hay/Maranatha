@@ -83,6 +83,7 @@
           <select id="view-mode">
             <option value="canon">Canon view</option>
             <option value="lxx">LXX (native numbering)</option>
+            <option value="septuagint">Septuagint · Brenton &amp; Swete</option>
             <option value="parallel">Parallel reading (independent numbering)</option>
           </select>
         </label>
@@ -231,6 +232,23 @@
 
     <section id="message" class="message" aria-live="polite"></section>
 
+    <section id="br-reader" hidden aria-label="Septuagint">
+<nav class="chapter-bar" aria-label="Passage">
+<label>Edition<select id="br-edition"><option value="pair">Greek + English · Pentateuch pilot</option><option value="en">English · Brenton</option><option value="grc">Greek · Swete</option></select></label>
+<label>Book<select id="br-book"></select></label>
+<label>Chapter<select id="br-chapter"></select></label>
+<label>Jump to verse<select id="br-verse"></select></label>
+<button class="primary-action" id="br-jump">Go</button>
+</nav>
+<form class="chapter-bar"><label>Find words in this edition<input type="search" required></label><button class="primary-action">Search</button></form>
+<div id="br-hits" aria-live="polite"></div>
+<div class="lxx-banner" id="br-notice" role="status">Loading texts…</div>
+<details class="tool-section"><summary>Sources and reading notes</summary>
+English · <a href="https://ebible.org/eng-Brenton/">eBible eng-Brenton</a>, attributed to Brenton (1851), public domain. Reading text omits notes, formatting and editorial files. Ezra and Nehemiah overlap. Verse labels follow the digital source.
+Greek · First1KGreek, CC BY-SA 4.0 · <a href="data/LICENSE-lxx-swete.md">Swete edition and credits</a>. Source signs and brackets are retained. The two editions have independent numbering.
+</details>
+<div id="br-rows"></div>
+    </section>
     <section id="parallel-view" class="parallel-view" hidden aria-label="Parallel reading with independent numbering">
       <p class="parallel-banner" role="note">Independent numbering; passages are not aligned. Swete Septuagint uses native LXX numbering.</p>
       <div class="parallel-panes">
@@ -289,6 +307,7 @@
   <script src="copy-passage.js"></script>
   <script src="edition-information.js"></script>
   <script src="grammatical-annotations.js"></script>
+  <script src="brenton.js"></script>
   <script src="app.js"></script>
   <script src="reader-focus.js"></script>
   <script>

@@ -4877,6 +4877,9 @@ function init() {
     q('#bookmark-passage').disabled = true;
     q('#back-to-search').hidden = !searchReturn || (refs.viewMode.value === 'canon' && viewState.mode === 'search');
     if (searchReturn) q('#back-to-search').title = `Return to “${searchReturn.search.query}” in ${searchReturn.search.translationLabel}`;
+    const brenton = refs.viewMode.value === 'septuagint';
+    q('#br-reader').hidden = !brenton;
+    q('.lookup-grid').hidden = brenton;
     const lxx = refs.viewMode.value === 'lxx';
     const parallel = refs.viewMode.value === 'parallel';
     // Keep the reference hint in step with the actual view on every render,
@@ -4889,9 +4892,16 @@ function init() {
     // canon view, the LXX bar in the LXX view, and the two independent pane
     // controls in the parallel view. The View selector stays visible in all.
     refs.lxxBar.hidden = !lxx;
-    for (const control of refs.canonControls) control.hidden = lxx || parallel;
+    for (const control of refs.canonControls) control.hidden = lxx || parallel || brenton;
     refs.parallelView.hidden = !parallel;
-    refs.results.hidden = parallel;
+    refs.results.hidden = parallel || brenton;
+    if (brenton) {
+      refs.lxxAttribution.hidden = true;
+      loadLxx(() => {
+        if (refs.viewMode.value === 'septuagint') window.openBrentonReader();
+      });
+      return;
+    }
     if (parallel) {
       renderParallelView();
       return;
